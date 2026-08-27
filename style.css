@@ -1,0 +1,377 @@
+/* style.css — thème olympiade moderne & informatique */
+:root {
+  --bg1: linear-gradient(135deg, #0f172a 0%, #071033 100%);
+  --card-bg: rgba(255, 255, 255, 0.06);
+  --accent: #7c5cff;
+  --glass: rgba(255, 255, 255, 0.04);
+}
+* {
+  box-sizing: border-box;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg1);
+  color: #e6eef8;
+}
+
+.admin-head {
+  margin-bottom: 15px;
+}
+.center {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+.card {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+  backdrop-filter: blur(6px);
+}
+.card h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  letter-spacing: 0.4px;
+}
+.card .subtitle {
+  margin: 0 0 18px;
+  color: rgba(230, 238, 248, 0.75);
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+label {
+  font-size: 13px;
+  color: rgba(230, 238, 248, 0.7);
+}
+input[type="text"] {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  color: inherit;
+}
+input::placeholder {
+  color: rgba(230, 238, 248, 0.45);
+}
+.btn {
+  margin-top: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 0;
+  background: linear-gradient(90deg, var(--accent), #4cc0ff);
+  color: #04102a;
+  font-weight: 600;
+  cursor: pointer;
+  font-size:11px;
+}
+.btn:hover {
+  opacity: 0.95;
+}
+.alert {
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 8px;
+  background: #2b1a3b;
+  color: #ffdbe9;
+}
+.hint {
+  margin-top: 14px;
+  font-size: 13px;
+  color: rgba(230, 238, 248, 0.65);
+}
+code {
+  background: var(--glass);
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #fff;
+}
+
+.players-list {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 18px;
+  }
+}
+
+/* Fix overflow mobile pour la table d'actions */
+.table-wrap {
+  overflow-x: auto; /* déjà présent, on s'assure du comportement */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Rendre le tableau "squashable" : permettre le retour à la ligne dans les cellules */
+.table {
+  width: 100%;
+  table-layout: auto; /* laisse le navigateur ajuster les colonnes */
+  min-width: 0; /* important pour éviter overflow provoqué par flex parents */
+}
+.table th,
+.table td {
+  white-space: normal; /* autorise les retours à la ligne */
+  word-break: break-word;
+  vertical-align: middle;
+}
+
+/* Adaptation des formulaires inline (actions) en mobile :
+   On empile les champs et boutons pour éviter d'élargir la cellule */
+.inline-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: stretch;
+  margin-bottom: 6px;
+}
+
+/* Les mini-inputs doivent pouvoir se réduire et prendre 100% de la largeur du parent */
+.mini-input {
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Boutons en ligne prennent leur place mais restent compacts */
+.inline-form .btn,
+.inline-form .btn.small,
+.inline-form .btn.ghost {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Pour écrans plus larges, on remet en horizontal (desktop/tablette) */
+@media (min-width: 720px) {
+  .inline-form {
+    flex-direction: row;
+    align-items: center;
+  }
+  .inline-form .mini-input {
+    width: 80px; /* valeur compacte pour desktop */
+    max-width: 120px;
+  }
+  .inline-form .btn,
+  .inline-form .btn.small,
+  .inline-form .btn.ghost {
+    width: auto;
+  }
+}
+
+/* === HORIZONTAL SCROLL FOR PLAYERS TABLE (mobile-friendly) === */
+
+/* Ensure the table container allows smooth horizontal scrolling */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  width: 100%;
+  border-radius: 8px;
+  /* visual hint: subtle inset shadow so it's clear you can scroll */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.01);
+}
+
+/* Make table keep columns on single lines (no wrapping) so horizontal scroll is used */
+.table {
+  width: 100%;
+  /* min-width: set depending on number of columns — adjust if you add/remove columns */
+  min-width: 960px; /* 6 cols ≈ 160px each — change if needed */
+  table-layout: fixed; /* keeps column width stable */
+  border-collapse: collapse;
+}
+
+/* Each cell won't wrap text; long values will be truncated with ellipsis,
+   but you can scroll horizontally to reveal full content */
+.table th,
+.table td {
+  white-space: nowrap; /* prevent wrapping */
+  overflow: hidden;
+  text-overflow: ellipsis; /* nice truncation when column narrower than content */
+  padding: 10px;
+  vertical-align: middle;
+}
+
+/* Make header align left and smaller */
+.table thead th {
+  text-align: left;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* On very small screens, allow table-layout:auto to improve legibility for cramped columns */
+@media (max-width: 420px) {
+  .table {
+    min-width: 900px;
+  } /* keep it wide enough to scroll */
+}
+
+/* Optional: style the horizontal scrollbar (webkit browsers) */
+.table-wrap::-webkit-scrollbar {
+  height: 10px;
+}
+.table-wrap::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+}
+.table-wrap::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Keep forms inline actions compact but allow them to remain usable when scrolled */
+.actions-compact {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+.actions-compact .btn {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+/* Ensure table rows adapt visually when user scrolls */
+.table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Collapsible sections (volets) - mobile-first */
+.box {
+  border-radius: 10px;
+  overflow: visible;
+  padding: 0; /* on gère padding dans le header et le contenu */
+  margin-bottom: 12px;
+  background: transparent;
+}
+
+/* Header du volet (titre cliquable) */
+.box .box-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.01)
+  );
+  border-radius: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+.box .box-head h2 {
+  margin: 0;
+  font-size: 16px;
+}
+.box .box-head .chev {
+  transition: transform 220ms ease;
+  display: inline-block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Contenu pliable */
+.box .collapsible-content {
+  padding: 12px;
+  background: var(--card-bg);
+  border-radius: 0 0 10px 10px;
+  margin-top: 8px;
+  overflow: hidden;
+  transition: max-height 280ms cubic-bezier(0.2, 0.9, 0.3, 1),
+    opacity 220ms ease, transform 220ms ease;
+  opacity: 0;
+  transform: translateY(-6px);
+  max-height: 0;
+  will-change: max-height, opacity, transform;
+}
+
+/* Ouvert */
+.box.open .collapsible-content {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 200000px; /* suffisamment grand pour le contenu — safe */
+}
+
+/* Rotation de la flèche quand ouvert */
+.box.open .box-head .chev {
+  transform: rotate(90deg);
+  color: var(--accent);
+}
+
+/* Small: rendre l'en-tête plus compacte */
+.box .box-head .meta {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Focus accessibility on header button */
+.box .box-head:focus {
+  outline: 2px solid rgba(124, 92, 255, 0.18);
+  outline-offset: 2px;
+}
+
+/* Si tu veux que tout soit fermé par défaut — JS ajoute la classe 'collapsed' ; on normalise visuellement */
+.box.collapsed .box-head {
+  border-radius: 10px;
+}
+
+/* Responsive tweaks */
+@media (min-width: 720px) {
+  .box .box-head h2 {
+    font-size: 18px;
+  }
+  .box .collapsible-content {
+    padding: 16px;
+  }
+}
+
+.players-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  flex-direction: row;
+  margin-bottom: 10px;
+}
+
+.player-item span {
+  font-size: 10px !important;
+}
+
+.player-chip {
+  flex: 1 1 calc(50% - 10px); /* 2 par ligne */
+  width: 45%;
+  font-size: 12px !important;
+}
+
+.disabled-link {
+  pointer-events: none; /* bloque les clics */
+  opacity: 0.6; /* effet visuel "grisé" */
+  cursor: not-allowed; /* curseur interdit */
+  text-decoration: none; /* retire soulignement */
+}
+
+.players-grid .player-card {
+    background-color: #99236B !important;
+    width: 70px !important;
+    min-width : auto !important;
+    font-size: 11px !important;
+}
+
+.catego{
+    color: #E6C200 !important;
+}
